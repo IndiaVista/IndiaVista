@@ -31,6 +31,7 @@ app.use("/api/map", mapRouter);
 app.use("/api/itinerary", IternaryRoutes);
 app.use("/api/events", calendarRoutes);
 app.use("/api/gallery", galleryRouter);
+app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }))
 
 app.use((err, req, res, next) => {
   console.error(err);
