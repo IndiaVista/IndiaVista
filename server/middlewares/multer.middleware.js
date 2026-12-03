@@ -1,6 +1,6 @@
 import multer from "multer"; 
 import fs from "fs";          
-
+//multer is used to provide files to req object before moving to controller
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
         const tempDir = "./public/temp";

@@ -45,7 +45,6 @@ const SideBar = ({
         return;
       }
       setCanSelect(true);
-      setCreated(true);
       try {
         const response = await apiConnector("POST", CREATE_ITERNARY, {
           selectedPlaces: selectedPlaces,
@@ -64,6 +63,7 @@ const SideBar = ({
         }
         setSelectedPlaces([]);
         setName("");
+        setCreated(true);
       } catch (error) {
         if (error.response?.data?.message) {
           toast.error(error.response?.data?.message); 

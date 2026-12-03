@@ -8,17 +8,26 @@ import calendarRoutes from "./routes/calendar.routes.js";
 import { ApiError } from "./utils/ApiError.js";
 import bodyParser from "body-parser";
 import galleryRouter from "./routes/gallery.routes.js";
+import mongoose from "mongoose";
 
 const app = express();
 
 const corsOptions = {
-  // origin:process.env.CORS_ORIGIN||'http://localhost:5173',
-  origin: "https://india-vista.vercel.app",
+  origin: process.env.FRONTEND_URL,
   credentials: true,
 };
 
 app.use(cors(corsOptions));
 app.options("*", cors(corsOptions));
+
+app.get("/health", (_req, res) => {
+  const databaseConnected = mongoose.connection.readyState === 1;
+
+  res.status(databaseConnected ? 200 : 503).json({
+    status: databaseConnected ? "ok" : "unavailable",
+    database: databaseConnected ? "connected" : "disconnected",
+  });
+});
 
 app.use(bodyParser.json());
 app.use(express.json({ limit: "5mb" }));

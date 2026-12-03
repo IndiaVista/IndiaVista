@@ -1,17 +1,19 @@
-import { useState, useEffect } from 'react';
-import axios from 'axios';
-import UploadModal from './UploadModel.jsx';
-import StoryModal from './StoryModel';
-import { FaPlus } from 'react-icons/fa';
-import { toast } from 'react-hot-toast';
-import UpdateModal from './UpdateModal.jsx';
+import { useState, useEffect } from "react";
+import axios from "axios";
+import UploadModal from "./UploadModel.jsx";
+import StoryModal from "./StoryModel";
+import { FaPlus } from "react-icons/fa";
+import { toast } from "react-hot-toast";
+import UpdateModal from "./UpdateModal.jsx";
+
+const BASE_URL = import.meta.env.VITE_APP_BASE_URL;
 
 function Gallery() {
   const [media, setMedia] = useState([]);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('public'); // 'public' or 'user'
+  const [activeTab, setActiveTab] = useState("public"); // 'public' or 'user'
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [itemToUpdate, setItemToUpdate] = useState(null);
 
@@ -24,33 +26,30 @@ function Gallery() {
 
   const fetchMedia = async () => {
     try {
-      // const endpoint = activeTab === 'public' 
-      //   ? 'http://localhost:8000/api/gallery/public'
-      //   : 'http://localhost:8000/api/gallery/user';
+      const endpoint =
+        activeTab === "public"
+          ? `${BASE_URL}/gallery/public`
+          : `${BASE_URL}/gallery/user`;
 
-      const endpoint = activeTab === 'public' 
-        ? 'https://indiavista.onrender.com/api/gallery/public'
-        : 'https://indiavista.onrender.com/api/gallery/user';
-      
       let config = {};
-      
+
       // Only add authorization header for user gallery
-      if (activeTab === 'user') {
+      if (activeTab === "user") {
         const profile = JSON.parse(localStorage.getItem("profile"));
         const accessToken = profile?.token;
         config.headers = {
-          'Authorization': `Bearer ${accessToken}`
+          Authorization: `Bearer ${accessToken}`,
         };
       }
-      
+
       const response = await axios.get(endpoint, config);
       setMedia(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
-      if (error.response?.status === 401 && activeTab === 'user') {
-        toast.error('Please login to view your gallery');
-        setActiveTab('public');
+      if (error.response?.status === 401 && activeTab === "user") {
+        toast.error("Please login to view your gallery");
+        setActiveTab("public");
       } else {
-        toast.error('Failed to fetch media');
+        toast.error("Failed to fetch media");
       }
       setMedia([]);
     } finally {
@@ -63,25 +62,19 @@ function Gallery() {
       const profile = JSON.parse(localStorage.getItem("profile"));
       const accessToken = profile?.token;
 
-      // await axios.delete(`http://localhost:8000/api/gallery/${id}`, {
-      //   headers: {
-      //     'Authorization': `Bearer ${accessToken}`
-      //   }
-      // });
-
-      await axios.delete(`https://indiavista.onrender.com/api/gallery/${id}`, {
+      await axios.delete(`${BASE_URL}/gallery/${id}`, {
         headers: {
-          'Authorization': `Bearer ${accessToken}`
-        }
+          Authorization: `Bearer ${accessToken}`,
+        },
       });
-      toast.success('Media deleted successfully');
+      toast.success("Media deleted successfully");
       fetchMedia();
       setSelectedItem(null);
     } catch (error) {
       if (error.response?.status === 401) {
-        toast.error('Please login to delete media');
+        toast.error("Please login to delete media");
       } else {
-        toast.error('Failed to delete media');
+        toast.error("Failed to delete media");
       }
     }
   };
@@ -96,26 +89,26 @@ function Gallery() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col gap-6 mb-8">
           <h1 className="text-3xl font-bold text-gray-800">Travel Gallery</h1>
-          
+
           {/* Navigation Tabs */}
           <div className="flex space-x-4 border-b border-gray-200">
             <button
-              onClick={() => setActiveTab('public')}
+              onClick={() => setActiveTab("public")}
               className={`py-2 px-4 ${
-                activeTab === 'public'
-                  ? 'border-b-2 border-cyan-500 text-cyan-500'
-                  : 'text-gray-500 hover:text-gray-700'
+                activeTab === "public"
+                  ? "border-b-2 border-cyan-500 text-cyan-500"
+                  : "text-gray-500 hover:text-gray-700"
               }`}
             >
               Explore Gallery
             </button>
             {isLoggedIn && (
               <button
-                onClick={() => setActiveTab('user')}
+                onClick={() => setActiveTab("user")}
                 className={`py-2 px-4 ${
-                  activeTab === 'user'
-                    ? 'border-b-2 border-cyan-500 text-cyan-500'
-                    : 'text-gray-500 hover:text-gray-700'
+                  activeTab === "user"
+                    ? "border-b-2 border-cyan-500 text-cyan-500"
+                    : "text-gray-500 hover:text-gray-700"
                 }`}
               >
                 My Gallery
@@ -124,7 +117,7 @@ function Gallery() {
           </div>
 
           {/* Upload Button - Only show in user gallery */}
-          {activeTab === 'user' && (
+          {activeTab === "user" && (
             <div className="flex justify-end">
               <button
                 onClick={() => setIsUploadModalOpen(true)}
@@ -148,13 +141,13 @@ function Gallery() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {media.map((item) => {
               return (
-                <div 
-                  key={item._id} 
+                <div
+                  key={item._id}
                   className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow"
                   onClick={() => setSelectedItem(item)}
                 >
                   <div className="relative w-full h-64">
-                    {item.type === 'image' ? (
+                    {item.type === "image" ? (
                       <img
                         src={item.secure_url}
                         alt={item.title}
@@ -195,7 +188,7 @@ function Gallery() {
           onClose={() => setSelectedItem(null)}
           onDelete={handleDelete}
           onUpdate={handleUpdate}
-          isUserGallery={activeTab === 'user'}
+          isUserGallery={activeTab === "user"} 
         />
       )}
 

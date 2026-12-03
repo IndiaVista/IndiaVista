@@ -1,23 +1,20 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_APP_BASE_URL;
+const SIGN_IN_URL = `${BASE_URL}/users/signin`;
+
 export const axiosInstance = axios.create({});
 axiosInstance.defaults.withCredentials = true;
 
 // Set Authorization header for requests that require it
 axiosInstance.interceptors.request.use((req) => {
   // Only set Authorization header if a profile exists in localStorage
-  // if (localStorage.getItem("profile") && req.url !== "http://localhost:8000/api/users/signin" ) {
-  //   req.headers.Authorization = `Bearer ${
-  //     JSON.parse(localStorage.getItem("profile")).token
-  //   }`;
-  // }
-
-  if (localStorage.getItem("profile") && req.url !== "https://indiavista.onrender.com/api/users/signin" ) {
+  if (localStorage.getItem("profile") && req.url !== SIGN_IN_URL) {
     req.headers.Authorization = `Bearer ${
       JSON.parse(localStorage.getItem("profile")).token
     }`;
   }
-  
+
   return req;
 });
 

@@ -3,6 +3,8 @@ import axios from 'axios';
 import { FaTimes, FaUpload } from 'react-icons/fa';
 import { toast } from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_APP_BASE_URL;
+
 function UpdateModal({ item, onClose, onUpdateComplete }) {
   const [title, setTitle] = useState(item.title);
   const [description, setDescription] = useState(item.description);
@@ -44,14 +46,7 @@ function UpdateModal({ item, onClose, onUpdateComplete }) {
         formData.append('media', newFile);
       }
       
-      // await axios.put(`http://localhost:8000/api/gallery/${item._id}`, formData, {
-      //   headers: { 
-      //     'Authorization': `Bearer ${accessToken}`,
-      //     'Content-Type': 'multipart/form-data'
-      //   }
-      // });
-
-       await axios.put(`https://indiavista.onrender.com/api/gallery/${item._id}`, formData, {
+      await axios.put(`${BASE_URL}/gallery/${item._id}`, formData, {
         headers: { 
           'Authorization': `Bearer ${accessToken}`,
           'Content-Type': 'multipart/form-data'
