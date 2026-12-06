@@ -22,7 +22,7 @@ app.options("*", cors(corsOptions));
 
 app.get("/health", (_req, res) => {
   const databaseConnected = mongoose.connection.readyState === 1;
-
+  console.log(process.env.MONGODB_URI)
   res.status(databaseConnected ? 200 : 503).json({
     status: databaseConnected ? "ok" : "unavailable",
     database: databaseConnected ? "connected" : "disconnected",
