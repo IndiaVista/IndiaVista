@@ -1,0 +1,18 @@
+{
+  "name": "indiavista-api-automation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:api": "playwright test --config=playwright.config.ts",
+    "test:ui": "node --import=tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.ui.mjs",
+    "typecheck:api": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

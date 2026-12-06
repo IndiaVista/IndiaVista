@@ -29,12 +29,13 @@ const generateAccessAndRefreshTokens = async(userId) => {
 
 const registerUser = asyncHandler( async(req, res) => {
     const {fullName, email, password} = req.body
-    if(
-        [fullName, email, password].some((field) => 
-            field?.trim() === ""
+
+    if (
+        [fullName, email, password].some((field) =>
+            typeof field !== "string" || field.trim() === ""
         )
     ){
-        throw new ApiError(400,"All fiels is required")
+        throw new ApiError(400, "All fields are required")
     }
     const existedUser = await User.findOne({email})
 
