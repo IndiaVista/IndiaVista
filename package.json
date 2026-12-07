@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test:api": "playwright test --config=playwright.config.ts",
+    "report:api": "playwright show-report playwright-report",
     "test:ui": "node --import=tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.ui.mjs",
     "typecheck:api": "tsc --project tsconfig.json"
   },

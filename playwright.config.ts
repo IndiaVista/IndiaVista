@@ -17,9 +17,14 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: process.env.CI ? "github" : "list",
+  reporter: process.env.CI
+    ? [["github"], ["json", { outputFile: "reports/playwright-results.json" }]]
+    : [["line"], ["html", { outputFolder: "playwright-report", open: "never" }]],
+   
+  
   use: {
     baseURL,
     extraHTTPHeaders: { Accept: "application/json" },
   },
+  
 });
